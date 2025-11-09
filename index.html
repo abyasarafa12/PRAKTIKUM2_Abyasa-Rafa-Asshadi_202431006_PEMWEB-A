@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum - Web</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>LAPORAN PRAKTIKUM</h1>
+            <h3 id="info-penulis">Abyasa Rafa Asshadiq | 202431006</h3>
+        </header>
+        
+        <main>
+            <button id="toggle-mode">Swich Mode</button>
+            
+            <div class="laporan-container">
+                
+                <section>
+                    <h2>A. Mengapa menggunakan CSS dan JavaScript?</h2>
+                    <div class="konten">
+                        <p>HTML adalah kerangka (struktur), CSS adalah tampilan (visual), dan JavaScript adalah otak (interaktivitas). Kita menggunakannya bersamaan untuk memisahkan tugas (Separation of Concerns), yang membuat kode lebih bersih, mudah dikelola, dan skalabel.</p>
+                        <ul>
+                            <li><strong>HTML:</strong> Memberi makna pada konten (<code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>).</li>
+                            <li><strong>CSS:</strong> Mengatur warna, tata letak, dan font.</li>
+                            <li><strong>JS:</strong> Menangani logika, klik tombol, dan perubahan konten dinamis.</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>B. Konsep dan Tujuan Responsive Web Design (RWD)</h2>
+                    <div class="konten">
+                        <p><strong>Konsep RWD</strong> adalah pendekatan desain agar website dapat beradaptasi secara otomatis dengan berbagai ukuran layar, dari ponsel hingga desktop.</p>
+                        <p><strong>Tujuan utamanya</strong> adalah memberikan pengalaman pengguna (UX) yang optimal di semua perangkat, sehingga pengguna bisa membaca dan menavigasi dengan mudah tanpa perlu zoom atau geser horizontal.</p>
+                        <p>Ini dicapai menggunakan <strong>Fluid Grids</strong>, <strong>Flexible Media</strong>, dan <strong>Media Queries (<code>@media</code>)</strong>.</p>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>C. Kombinasi CSS, JavaScript, dan RWD</h2>
+                    <div class="konten">
+                        <p>Ketiganya saling melengkapi untuk menciptakan web yang adaptif dan interaktif:</p>
+                        <ol>
+                            <li><strong>RWD (via CSS):</strong> Menggunakan <code>@media query</code> untuk mengatur tata letak dasar agar "pas" di layar (misal: 1 kolom di HP, 2 kolom di desktop). Ini adalah pondasi adaptif.</li>
+                            <li><strong>CSS:</strong> Menata visual (warna, font) dan memberi transisi halus untuk semua interaksi.</li>
+                            <li><strong>JavaScript:</strong> Menambahkan logika interaktif di atasnya. Contoh: JS "mendengar" klik pada tombol <code>#toggle-mode</code>, lalu menambahkan <code>class</code> <code>.mode-berantakan</code> ke <code>body</code>. CSS kemudian menerapkan gaya yang "berantakan" tersebut.</li>
+                        </ol>
+                        <p>Singkatnya, RWD (CSS) membuat web *pas*, CSS membuatnya *cantik*, dan JS membuatnya *merespons* aksi pengguna.</p>
+                    </div>
+                </section>
+
+            </div></main>
+    </div><script src="script.js"></script>
+</body>
+</html>

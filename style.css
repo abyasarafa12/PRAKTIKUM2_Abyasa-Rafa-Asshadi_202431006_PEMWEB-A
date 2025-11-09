@@ -1,0 +1,208 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000000;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    /* (3c) Transisi untuk memperhalus perubahan mode */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Kontainer Utama */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #e2dee588;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease;
+}
+
+/* (1) Judul dan Subjudul */
+h1 {
+    color: #05f8a3;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+/* Membuat subjudul (h3) interaktif */
+h3#info-penulis {
+    color: #072416;
+    font-weight: 400;
+    cursor: pointer; /* Menandakan bisa diklik */
+    user-select: none; /* Agar teks tidak terseleksi saat diklik */
+    display: inline-block; /* Agar lebih rapi */
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+h3#info-penulis:hover {
+    background-color: #e9ecef;
+}
+
+h2 {
+    color: #00ff8c;
+}
+
+/* Tombol Ganti Mode */
+#toggle-mode {
+    background-color: #01070e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#toggle-mode:hover {
+    background-color: #020a12;
+    transform: scale(1.05);
+}
+
+/* (3a) Penggunaan Grid untuk Laporan */
+.laporan-container {
+    display: grid;
+    /* Default 1 kolom untuk mobile/tablet */
+    grid-template-columns: 1fr;
+    gap: 25px; /* Jarak antar elemen */
+}
+
+.laporan-container section {
+    background-color: #fdfdfd;
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 5px;
+    transition: border-color 0.4s, background-color 0.4s;
+}
+
+code {
+    background-color: #e9ecef;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* --- (2b) Mode Berantakan (via class '.mode-berantakan') --- */
+
+body.mode-berantakan {
+    background-color: #9900ff; /* Warna mencolok (Magenta) */
+    color: yellow;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+body.mode-berantakan .container {
+    transform: skew(-3deg) rotate(1deg);
+    box-shadow: 10px 10px 0px red;
+    background-color: #ff9900; /* Cyan */
+}
+
+body.mode-berantakan h1 {
+    color: rgb(0, 255, 98);
+    font-size: 4rem;
+    text-shadow: 3px 3px 0px blue;
+    transform: rotate(-5deg);
+}
+
+body.mode-berantakan h2 {
+    color: rgb(238, 97, 3);
+    text-decoration: underline wavy yellow;
+    transform: translateX(30px);
+}
+
+body.mode-berantakan h3 {
+    color: black !important;
+    background-color: lime !important;
+}
+
+body.mode-berantakan #toggle-mode {
+    background-color: #00ccff; /* Kuning */
+    color: #040004; /* Magenta */
+    font-weight: bold;
+    transform: rotate(10deg) scale(1.2);
+    border: 5px dotted red;
+}
+
+body.mode-berantakan .laporan-container {
+    /* Mengacak tata letak */
+    display: flex;
+    flex-direction: column-reverse; /* Membalik urutan */
+}
+
+body.mode-berantakan .laporan-container section {
+    background-color: rgb(162, 0, 255);
+    color: black;
+    border: 4px dashed blue;
+    /* Ukuran teks tidak proporsional */
+    font-size: 1.2rem;
+}
+
+body.mode-berantakan .laporan-container section:nth-child(2) {
+    font-size: 0.8rem; /* Lebih kecil */
+}
+
+
+/* =================================================
+  BAGIAN 4: RESPONSIVITAS DENGAN RWD (Media Query)
+  =================================================
+*/
+
+/* (4c) Layar Smartphone (≤ 599px) */
+@media (max-width: 599px) {
+    body {
+        padding: 5px;
+    }
+    
+    .container {
+        padding: 15px;
+        margin: 5px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    /* Teks dan tombol diperbesar agar mudah disentuh */
+    body {
+        font-size: 17px; /* Teks diperbesar */
+    }
+
+    #toggle-mode {
+        width: 100%; /* Lebar penuh agar mudah disentuh */
+        padding: 15px;
+        font-size: 18px;
+    }
+}
+
+/* (4b) Layar Tablet (600px – 1023px) */
+@media (min-width: 600px) and (max-width: 1023px) {
+    body {
+        font-size: 18px; /* Ukuran teks menengah */
+    }
+    
+    /* (Layout tetap 1 kolom, sesuai default) */
+    .laporan-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* (4a) Layar Desktop (≥ 1024px) */
+@media (min-width: 1024px) {
+    /* Tampilkan dua kolom */
+    .laporan-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    /* Membuat bagian C memanjang 2 kolom agar rapi */
+    .laporan-container section:last-child {
+        grid-column: 1 / -1; /* Span 2 kolom */
+    }
+}
